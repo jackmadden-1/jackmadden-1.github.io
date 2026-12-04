@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Madden | Cardiac Wave Simulation Research, Georgia Tech</title>
+<meta name="description" content="Jack Madden, Georgia Institute of Technology. Research on numerical methods and GPU computing for cardiac wave simulation.">
+<meta property="og:title" content="Jack Madden | Georgia Tech">
+<meta property="og:description" content="Numerical methods and GPU computing for cardiac wave simulation.">
+<meta property="og:image" content="assets/jack-madden.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="brand-name">Jack Madden</span>
+      <span class="brand-sub">Georgia Institute of Technology</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#paper">Paper</a>
+      <a href="#poster">Poster</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <img class="portrait" src="assets/jack-madden.jpg" width="513" height="513" alt="Portrait of Jack Madden">
+    <div>
+      <h1>Jack Madden</h1>
+      <p class="lede">I study numerical methods for simulating electrical waves in heart tissue, and how to run them fast on GPUs, including in the browser.</p>
+      <p class="hero-links">
+        <a class="btn btn-gold" href="mailto:jmadden39@gatech.edu">jmadden39@gatech.edu</a>
+        <a class="btn btn-line" href="assets/Madden_Euler_vs_LBM_Cardiac_Waves.pdf">Read the paper</a>
+        <a class="btn btn-line" href="assets/Madden_Cardiac_Waves_Poster.pdf">View the poster</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research interests</h2>
+    <div class="two-col">
+      <div>
+        <p>Spiral waves of electrical activity in the heart are linked to re-entrant arrhythmias. Simulating them means updating every node of a fine grid many times, so the choice of solver decides how large and how fast a simulation can be.</p>
+        <p>My work compares solvers for the reaction-diffusion equations behind these waves: how each one converges as the grid and time step are refined, and what each costs to reach a given accuracy.</p>
+        <ul class="interests">
+          <li><strong>Cardiac electrophysiology.</strong> Reaction-diffusion models of excitable tissue, starting with FitzHugh–Nagumo models.</li>
+          <li><strong>Numerical methods.</strong> Lattice Boltzmann and finite-difference schemes, and their convergence and cost.</li>
+          <li><strong>GPU computing.</strong> WebGPU compute kernels for real-time simulation in a web browser.</li>
+        </ul>
+      </div>
+      <figure class="spirals">
+        <div class="spiral-row">
+          <img src="assets/spiral-1.jpg" width="400" height="400" alt="Simulated spiral wave at time 100">
+          <img src="assets/spiral-2.jpg" width="400" height="400" alt="Simulated spiral wave at time 400">
+          <img src="assets/spiral-3.jpg" width="400" height="400" alt="Simulated spiral wave at time 500">
+        </div>
+        <figcaption>2D spiral wave, classic FitzHugh–Nagumo model, forward Euler (t = 100, 400, 500).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="paper" class="tint">
+  <div class="wrap">
+    <h2>Paper</h2>
+    <div class="pub">
+      <a class="thumb" href="assets/Madden_Euler_vs_LBM_Cardiac_Waves.pdf">
+        <img src="assets/paper-preview.png" width="680" height="880" alt="First page of the paper">
+      </a>
+      <div>
+        <h3>Convergence and Cost of Forward Euler and Lattice Boltzmann Solvers for FitzHugh–Nagumo Cardiac Waves</h3>
+        <p class="meta">Jack Madden · Georgia Institute of Technology · Manuscript, 3 pages</p>
+        <p>The paper compares forward Euler with finite differences against a lattice Boltzmann method (LBM) on a 1D cable, for two FitzHugh–Nagumo models. Both solvers share the reaction code and the wall position, so only the diffusion step differs. Accuracy is measured by conduction velocity (CV) and action potential duration (APD).</p>
+        <div class="stats">
+          <div class="stat"><span class="num">≈ 4×</span><span class="lab">lower CV error each time Δx is halved, for both methods (second-order convergence)</span></div>
+          <div class="stat"><span class="num">τ* = 0.86 | 0.915</span><span class="lab">relaxation time where LBM's CV error crosses zero, on every grid (modified | standard model)</span></div>
+          <div class="stat"><span class="num">up to 300×</span><span class="lab">fewer node updates for LBM near τ* at matched accuracy (3–6× for the standard model)</span></div>
+        </div>
+        <p>At an untuned relaxation time, neither method is consistently cheaper. The large LBM gains rely on an error cancellation tuned on CV, and costs are counted in CPU node updates. GPU timings and a 2D test are the next steps.</p>
+        <p><a class="btn btn-navy" href="assets/Madden_Euler_vs_LBM_Cardiac_Waves.pdf">Download PDF</a>
+           <a class="btn btn-line-dark" href="https://github.com/jackmadden-1/cardiac-gpu-research">Code on GitHub</a></p>
+      </div>
+    </div>
+    <figure class="wide-fig">
+      <img src="assets/cv-convergence.png" width="1600" height="631" alt="Log-log plots of relative conduction velocity error against time step for the modified and standard models. Euler and LBM errors both fall as the grid is refined, and LBM curves show sharp dips.">
+      <figcaption>Relative CV error against time step for every run. Darker shades are finer grids. The sharp LBM dips mark τ*, where its error changes sign.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="poster">
+  <div class="wrap">
+    <h2>Poster</h2>
+    <p class="section-intro">The same study as a one-page research poster.</p>
+    <a class="poster-link" href="assets/Madden_Cardiac_Waves_Poster.pdf">
+      <img src="assets/poster-preview.jpg" width="1980" height="1320" alt="Research poster: Convergence and Cost of Forward Euler and Lattice Boltzmann Solvers for FitzHugh–Nagumo Cardiac Waves">
+    </a>
+    <p><a class="btn btn-navy" href="assets/Madden_Cardiac_Waves_Poster.pdf">Download poster (PDF)</a>
+       <a class="btn btn-line-dark" href="assets/Madden_Cardiac_Waves_Poster.pptx">PowerPoint version</a></p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Questions about the work, or interested in collaborating? Email me at <a href="mailto:jmadden39@gatech.edu">jmadden39@gatech.edu</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Jack Madden. Personal research website. It is not an official Georgia Institute of Technology publication, and the views here are my own.</p>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

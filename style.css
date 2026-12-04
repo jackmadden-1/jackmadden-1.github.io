@@ -1,0 +1,113 @@
+/* Colors and type follow Georgia Tech's published brand standards
+   (brand.gatech.edu): Navy, Gold, Dark Gold, Diploma; Roboto and Roboto Slab. */
+:root {
+  --navy: #051E39;
+  --navy-mid: #003D69;
+  --gold: #B39051;
+  --gold-dark: #8F713D;
+  --gold-light: #DEBD88;
+  --diploma: #F9F6E5;
+  --ink: #1b2733;
+  --muted: #55606b;
+  --line: #e3ddc6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #fff;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy-mid); text-underline-offset: 3px; }
+a:hover { color: var(--gold-dark); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 20; }
+
+h1, h2, h3 { font-family: "Roboto Slab", Georgia, serif; color: var(--navy); line-height: 1.2; margin: 0; }
+h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 28px; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--gold); margin-top: 12px; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0 0 16px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--navy); border-bottom: 4px solid var(--gold); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-family: "Roboto Slab", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: #fff; }
+.brand-sub { font-size: 0.8rem; font-weight: 500; color: var(--gold-light); letter-spacing: 0.02em; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 8px 12px; border-radius: 4px; }
+nav a:hover { color: var(--navy); background: var(--gold-light); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); color: #fff; padding: 64px 0; }
+.hero-grid { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; }
+.portrait { width: 240px; height: 240px; object-fit: cover; border-radius: 50%; border: 5px solid var(--gold); }
+.hero h1 { color: #fff; font-size: 2.9rem; font-weight: 700; margin-bottom: 14px; }
+.lede { font-size: 1.25rem; line-height: 1.55; max-width: 34em; color: #eef2f6; margin-bottom: 26px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+
+/* Buttons */
+.btn { display: inline-block; font-weight: 700; font-size: 0.95rem; text-decoration: none; padding: 11px 20px; border-radius: 4px; border: 2px solid transparent; margin: 0 8px 8px 0; }
+.hero-links .btn { margin: 0; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-light); color: var(--navy); }
+.btn-line { border-color: var(--gold-light); color: #fff; }
+.btn-line:hover { background: var(--gold-light); color: var(--navy); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-mid); color: #fff; }
+.btn-line-dark { border-color: var(--navy); color: var(--navy); }
+.btn-line-dark:hover { background: var(--navy); color: #fff; }
+
+/* Sections */
+section { padding: 72px 0; }
+.tint { background: var(--diploma); }
+.section-intro { color: var(--muted); margin-top: -12px; margin-bottom: 24px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; }
+.interests { list-style: none; padding: 0; margin: 24px 0 0; }
+.interests li { padding: 12px 0 12px 18px; border-left: 4px solid var(--gold); margin-bottom: 12px; background: var(--diploma); padding-right: 14px; }
+.interests strong { color: var(--navy); }
+figure { margin: 0; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.spiral-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.spiral-row img { border-radius: 4px; }
+
+/* Paper */
+.pub { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+.thumb img { border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(5, 30, 57, 0.14); background: #fff; }
+.meta { color: var(--gold-dark); font-weight: 700; font-size: 0.95rem; margin: 8px 0 16px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; }
+.stat { background: var(--navy); color: #fff; border-radius: 6px; padding: 18px 16px; }
+.num { display: block; font-family: "Roboto Slab", Georgia, serif; font-weight: 700; font-size: 1.3rem; color: var(--gold-light); margin-bottom: 6px; line-height: 1.25; }
+.lab { display: block; font-size: 0.86rem; line-height: 1.45; }
+.wide-fig { margin-top: 44px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+
+/* Poster */
+.poster-link { display: block; border: 1px solid #d5d9de; box-shadow: 0 8px 28px rgba(5, 30, 57, 0.16); margin-bottom: 24px; }
+.poster-link:hover { box-shadow: 0 8px 28px rgba(5, 30, 57, 0.3); }
+
+/* Contact and footer */
+.contact { background: var(--diploma); border-top: 1px solid var(--line); }
+.contact p { font-size: 1.1rem; margin: 0; }
+.contact a { font-weight: 700; }
+.site-footer { background: var(--navy); color: #cfd6dd; font-size: 0.88rem; padding: 26px 0; border-top: 4px solid var(--gold); }
+.site-footer p { margin: 0; }
+
+@media (max-width: 820px) {
+  .hero { padding: 44px 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 26px; text-align: left; }
+  .portrait { width: 170px; height: 170px; }
+  .hero h1 { font-size: 2.2rem; }
+  .lede { font-size: 1.1rem; }
+  .two-col, .pub { grid-template-columns: 1fr; gap: 30px; }
+  .thumb { max-width: 220px; }
+  .stats { grid-template-columns: 1fr; }
+  section { padding: 52px 0; }
+  .wide-fig { padding: 10px; }
+}
